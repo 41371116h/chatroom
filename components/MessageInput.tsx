@@ -15,7 +15,7 @@ export default function MessageInput({ username }: MessageInputProps) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!message.trim() || isSending) return;
+    if (!message.trim() || isSending || !database) return;
 
     setIsSending(true);
 

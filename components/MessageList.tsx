@@ -23,6 +23,9 @@ export default function MessageList({ currentUsername }: MessageListProps) {
   }, [messages]);
 
   useEffect(() => {
+    // 確保 database 已初始化
+    if (!database) return;
+
     // 建立 Firebase Realtime Database 參照
     const messagesRef = ref(database, 'messages');
 

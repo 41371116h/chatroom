@@ -1,4 +1,4 @@
-import { initializeApp, getApps, getApp } from 'firebase/app';
+import { initializeApp, getApps, getApp, FirebaseApp } from 'firebase/app';
 import { getDatabase, Database } from 'firebase/database';
 
 // Firebase 設定從環境變數讀取
@@ -12,10 +12,16 @@ const firebaseConfig = {
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
-// 初始化 Firebase（避免重複初始化）
-const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
+// 只在客戶端初始化 Firebase
+let app: FirebaseApp | undefined;
+let database: Database | undefined;
 
-// 取得 Realtime Database 實例
-const database: Database = getDatabase(app);
+if (typeof window !== 'undefined') {
+  // 初始化 Firebase（避免重複初始化）
+  app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
+
+  // 取得 Realtime Database 實例
+  database = getDatabase(app);
+}
 
 export { app, database };
